@@ -15,11 +15,11 @@ How to start each session with Claude Code:
 **Done when:** CI runs green on an empty package with one trivial test.
 
 ## M1. Spark and Iceberg foundation
-- [ ] `make setup` downloads the Iceberg Spark runtime jar (pinned) into `.jars/`.
-- [ ] `spark/session.py`: `get_spark(env)` returning a local Hadoop-catalog session; AWS Glue catalog branch present but untested.
-- [ ] `spark/iceberg.py`: `ensure_namespace`, `create_table_if_not_exists`, `merge_into(df, table, keys)`.
-- [ ] `config/`: pydantic models for source and table YAML; loader with validation errors that name the file and field.
-- [ ] Integration test: create a table, MERGE the same batch twice, assert row count unchanged.
+- [x] `make setup` downloads the Iceberg Spark runtime jar (pinned) into `.jars/`.
+- [x] `spark/session.py`: `get_spark(env)` returning a local Hadoop-catalog session; AWS Glue catalog branch present but untested.
+- [x] `spark/iceberg.py`: `ensure_namespace`, `create_table_if_not_exists`, `merge_into(df, table, keys)`.
+- [x] `config/`: pydantic models for source and table YAML; loader with validation errors that name the file and field.
+- [x] Integration test: create a table, MERGE the same batch twice, assert row count unchanged.
 **Done when:** the idempotency test passes in CI (with Java 17 installed).
 
 ## M2. Batch file ingestion (NYC TLC)
