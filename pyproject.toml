@@ -5,17 +5,24 @@ description = "Reference AWS-style lakehouse on Apache Iceberg, PySpark, dbt, Ai
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "pydantic>=2",
+    "pyspark>=3.5,<3.6",
+    "pyyaml>=6.0.4",
+    "typer>=0.29.3",
+]
 
 [project.scripts]
 lakehouse = "lakehouse.cli:main"
 
 [dependency-groups]
 dev = [
+    "chispa>=0.12.0",
     "mypy",
     "pytest",
     "pytest-cov",
     "ruff",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 # Airflow is installed with the official constraints file in M9.
 orchestration = []

@@ -3,8 +3,9 @@
 
 # Targets marked "stub" are filled in by the milestone named next to them.
 
-setup: ## install dependencies (M1 adds the Iceberg runtime jar download)
+setup: ## install dependencies and download the pinned Iceberg runtime jar into .jars/
 	uv sync --frozen --group dev --group orchestration
+	uv run python scripts/download_jars.py
 
 lint:
 	uv run ruff check .
@@ -16,8 +17,8 @@ type:
 test:
 	uv run pytest tests/unit --cov=src --cov-fail-under=80
 
-test-int: ## stub until M1
-	@echo "test-int: no integration tests yet (M1)"
+test-int:
+	uv run pytest tests/integration
 
 dbt-build: ## stub until M5
 	@echo "dbt-build: dbt project arrives in M5"
