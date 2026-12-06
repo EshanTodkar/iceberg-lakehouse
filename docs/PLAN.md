@@ -8,10 +8,10 @@ How to start each session with Claude Code:
 ---
 
 ## M0. Bootstrap
-- [ ] `pyproject.toml` (uv), `ruff`, `mypy --strict`, `pytest` config; `Makefile` with all targets from CLAUDE.md (stubs allowed).
-- [ ] `.gitignore` (warehouse/, .jars/, .env, *.db, __pycache__), `LICENSE` (MIT), `.env.example`.
-- [ ] `.github/workflows/ci.yml` per `docs/CI.md` (jobs may be placeholders that pass).
-- [ ] `docs/adr/000-template.md`.
+- [x] `pyproject.toml` (uv), `ruff`, `mypy --strict`, `pytest` config; `Makefile` with all targets from CLAUDE.md (stubs allowed).
+- [x] `.gitignore` (warehouse/, .jars/, .env, *.db, __pycache__), `LICENSE` (MIT), `.env.example`.
+- [x] `.github/workflows/ci.yml` per `docs/CI.md` (jobs may be placeholders that pass).
+- [x] `docs/adr/000-template.md`.
 **Done when:** CI runs green on an empty package with one trivial test.
 
 ## M1. Spark and Iceberg foundation
